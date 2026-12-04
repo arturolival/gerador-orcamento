@@ -7,7 +7,11 @@ def calcular_total(secoes, formulario, prazo):
     return total
 
 def gerar_mensagem(nome, total):
-    return f"Olá,{nome}! Segue seu orçameto:\n Landing page: R$ {total:.2f}\n Obrigado por escolher nossos serviços!"
+    return f"Olá, {nome}! Segue seu orçamento:\nLanding page: {formatar_reais(total)}\nObrigado por escolher nossos serviços!"
+
+def formatar_reais(valor):
+    return f"R$ {valor:.2f}".replace(".", ",")
+
 
 nome_cliente = input("Nome do cliente: ")
 secoes = int(input("Quantas seções a página vai ter? "))
